@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>el9ysar store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      // Enable animations only if the user allows motion; fall back to visible content if the animation script fails
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("anim");
+        setTimeout(function () {
+          if (!window.__animReady) document.documentElement.classList.remove("anim");
+        }, 3000);
+      }
+    </script>
+  </head>
+
+  <body id="top">
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <!-- Hero: header + landing inside one blue block -->
+    <div class="hero">
+      <header class="header">
+        <a href="#top" class="logo"><img src="pngwing.com.png" alt="el9ysar store logo" /></a>
+        <nav class="sign" aria-label="Main">
+          <a href="#top">Home</a>
+          <a href="#products">Our shop</a>
+          <a href="#footer">Contact</a>
+          <a href="#about">About</a>
+          <button type="button" class="pill pill-outline" id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
+          <button type="button" class="pill">Sign in</button>
+        </nav>
+      </header>
+
+      <section class="landing">
+        <div class="content">
+          <p class="welcome">Welcome to el9ysar store!</p>
+          <h1>Best game top-up site ever!</h1>
+          <p class="paragraph">
+            Top up Free Fire diamonds and PUBG Mobile UC in minutes. Pick a
+            pack, enter your Player ID, and we confirm your order on WhatsApp.
+          </p>
+          <div class="search">
+            <input type="search" id="searchInput" placeholder="Start typing..." aria-label="Search packs" />
+            <button type="button" id="searchBtn">Search</button>
+          </div>
+        </div>
+
+        <div class="elysar">
+          <img src="avatar-cartoon.png" alt="Store owner cartoon portrait"
+               onerror="this.onerror=null;this.src='573138324_18048243143674332_2513029190187243317_n.jpg'" />
+        </div>
+      </section>
+    </div>
+
+    <main>
+      <section class="trending">
+        <p class="small">Trending</p>
+        <h2>Trending Games</h2>
+        <button type="button" class="pill" data-viewall>View all</button>
+      </section>
+
+      <section id="products" class="shop">
+        <div class="tabs" id="tabs">
+          <button type="button" class="tab active" data-game="all">All</button>
+          <button type="button" class="tab" data-game="freefire">Free Fire</button>
+          <button type="button" class="tab" data-game="pubg">PUBG Mobile</button>
+        </div>
+        <div class="products" id="productGrid" aria-live="polite"></div>
+      </section>
+
+      <section id="about" class="about">
+        <h2>About us</h2>
+        <p>el9ysar store tops up your game accounts quickly and securely. Send your order, and we reply on WhatsApp with the confirmation.</p>
+      </section>
+    </main>
+
+    <aside class="drawer" id="drawer" aria-label="Cart" hidden>
+      <div class="drawer-head">
+        <h3>Your order</h3>
+        <button type="button" id="closeCart" aria-label="Close cart">×</button>
+      </div>
+      <ul id="cartList" class="cart-list"></ul>
+      <p class="total">Total: <strong id="cartTotal">0</strong> EGP</p>
+      <label for="playerId">Player ID</label>
+      <input id="playerId" type="text" inputmode="numeric" placeholder="Enter your game ID" />
+      <label for="playerName">Your name</label>
+      <input id="playerName" type="text" placeholder="Name" />
+      <p class="error" id="formError" role="alert"></p>
+      <button type="button" class="checkout" id="checkoutBtn">Send order on WhatsApp</button>
+    </aside>
+    <div class="overlay" id="overlay" hidden></div>
+
+    <footer class="footer" id="footer">
+      <p>© 2026 el9ysar store. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="animations.js"></script>
+    <script src="gems.js"></script>
+  </body>
+</html>
