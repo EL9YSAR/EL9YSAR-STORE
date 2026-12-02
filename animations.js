@@ -138,7 +138,7 @@
       flyToCart(btn); // every click flies, even during the "Added" state
       if (btn.classList.contains("added")) return;
       const label = btn.textContent;
-      btn.textContent = "Added ✓";
+      btn.textContent = typeof tr === "function" ? tr("added") : "Added ✓";
       btn.classList.add("added");
       setTimeout(() => { btn.textContent = label; btn.classList.remove("added"); }, 900);
     });
