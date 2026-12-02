@@ -66,8 +66,11 @@ function renderCart() {
   const count = items.reduce((s, i) => s + i.qty, 0);
   const total = items.reduce((s, i) => s + i.qty * i.price, 0);
   $('cartCount').textContent = count;
-  $('floatCount').textContent = count;
-  $('floatCount').classList.toggle('show', count > 0);
+  const fc = $('floatCount'); // optional: only exists in the newer index.html
+  if (fc) {
+    fc.textContent = count;
+    fc.classList.toggle('show', count > 0);
+  }
   $('cartTotal').textContent = total;
   $('cartList').innerHTML = items.length
     ? items
@@ -143,7 +146,7 @@ document.addEventListener('click', (e) => {
 });
 
 $('cartBtn').addEventListener('click', () => openCart(true));
-$('floatCart').addEventListener('click', () => openCart(true));
+if ($('floatCart')) $('floatCart').addEventListener('click', () => openCart(true));
 $('closeCart').addEventListener('click', () => openCart(false));
 $('overlay').addEventListener('click', () => openCart(false));
 $('checkoutBtn').addEventListener('click', checkout);
