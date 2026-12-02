@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -6,14 +6,17 @@
     <title>el9ysar store</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Cairo:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
     <script>
       // Enable animations only if the user allows motion; fall back to visible content if the animation script fails
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        document.documentElement.classList.add("anim");
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('anim');
         setTimeout(function () {
-          if (!window.__animReady) document.documentElement.classList.remove("anim");
+          if (!window.__animReady) document.documentElement.classList.remove('anim');
         }, 3000);
       }
     </script>
@@ -24,13 +27,15 @@
     <!-- Hero: header + landing inside one blue block -->
     <div class="hero">
       <header class="header">
-        <a href="#top" class="logo"><img src="pngwing.com.png" alt="el9ysar store logo" /></a>
+        <a href="#top" class="logo"><img src="MY_LOGO.png" alt="el9ysar store logo" /></a>
         <nav class="sign" aria-label="Main">
           <a href="#top">Home</a>
           <a href="#products">Our shop</a>
-          <a href="#footer">Contact</a>
+          <a href="https://wa.me/201140790696">Contact</a>
           <a href="#about">About</a>
-          <button type="button" class="pill pill-outline" id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
+          <button type="button" class="pill pill-outline" id="cartBtn">
+            Cart (<span id="cartCount">0</span>)
+          </button>
           <button type="button" class="pill">Sign in</button>
         </nav>
       </header>
@@ -40,18 +45,29 @@
           <p class="welcome">Welcome to el9ysar store!</p>
           <h1>Best game top-up site ever!</h1>
           <p class="paragraph">
-            Top up Free Fire diamonds and PUBG Mobile UC in minutes. Pick a
-            pack, enter your Player ID, and we confirm your order on WhatsApp.
+            Top up Free Fire diamonds and PUBG Mobile UC in minutes. Pick a pack, enter your Player
+            ID, and we confirm your order on WhatsApp.
           </p>
           <div class="search">
-            <input type="search" id="searchInput" placeholder="Start typing..." aria-label="Search packs" />
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Start typing..."
+              aria-label="Search packs"
+            />
             <button type="button" id="searchBtn">Search</button>
           </div>
         </div>
 
         <div class="elysar">
-          <img src="avatar-cartoon.png" alt="Store owner cartoon portrait"
-               onerror="this.onerror=null;this.src='573138324_18048243143674332_2513029190187243317_n.jpg'" />
+          <img
+            src="avatar-cartoon.png"
+            alt="Store owner cartoon portrait"
+            onerror="
+              this.onerror = null;
+              this.src = 'MY_LOGO.png';
+            "
+          />
         </div>
       </section>
     </div>
@@ -74,7 +90,10 @@
 
       <section id="about" class="about">
         <h2>About us</h2>
-        <p>el9ysar store tops up your game accounts quickly and securely. Send your order, and we reply on WhatsApp with the confirmation.</p>
+        <p>
+          el9ysar store tops up your game accounts quickly and securely. Send your order, and we
+          reply on WhatsApp with the confirmation.
+        </p>
       </section>
     </main>
 

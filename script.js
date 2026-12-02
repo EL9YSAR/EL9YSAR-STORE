@@ -1,5 +1,5 @@
 // ====== Settings: غيّر الرقم والأسعار حسب أسعارك ======
-const WHATSAPP_NUMBER = '201000000000'; // رقمك بصيغة دولية بدون + أو أصفار
+const WHATSAPP_NUMBER = '201140790696'; // رقمك بصيغة دولية بدون + أو أصفار
 const CURRENCY = 'EGP';
 
 const GAMES = { freefire: 'Free Fire', pubg: 'PUBG Mobile' };
