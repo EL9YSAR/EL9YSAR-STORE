@@ -99,10 +99,44 @@
       grid.addEventListener("pointerleave", reset);
     }
 
-    // 6) Add-to-cart feedback + cart count bump
+    // 6) Add-to-cart: the pack icon flies into the floating cart + button feedback
+    const floatCart = $("#floatCart");
+    const flyToCart = (btn) => {
+      const card = btn.closest(".card");
+      const src = card && $(".thumb", card);
+      if (!src || !floatCart) return;
+      const s = src.getBoundingClientRect(), t = floatCart.getBoundingClientRect();
+      const size = 56;
+      const x0 = s.left + s.width / 2 - size / 2, y0 = s.top + s.height / 2 - size / 2;
+      const dx = t.left + t.width / 2 - size / 2 - x0, dy = t.top + t.height / 2 - size / 2 - y0;
+      const fly = document.createElement("div");
+      fly.className = "fly-item " + (card.classList.contains("pubg") ? "pubg" : "freefire");
+      fly.textContent = src.textContent;
+      fly.setAttribute("aria-hidden", "true");
+      fly.style.cssText = `left:${x0}px;top:${y0}px;width:${size}px;height:${size}px`;
+      document.body.appendChild(fly);
+      const a = fly.animate(
+        [
+          { transform: "translate(0,0) scale(.6)", opacity: 0.9 },
+          { transform: `translate(${dx * 0.45}px,${dy * 0.45 - 80}px) scale(1.15)`, opacity: 1, offset: 0.4 },
+          { transform: `translate(${dx}px,${dy}px) scale(.3)`, opacity: 0.7 },
+        ],
+        { duration: 800, easing: "cubic-bezier(.45,0,.55,1)" }
+      );
+      a.onfinish = () => {
+        fly.remove();
+        floatCart.classList.remove("hit");
+        void floatCart.offsetWidth; // restart the animation
+        floatCart.classList.add("hit");
+      };
+      a.oncancel = () => fly.remove();
+    };
+
     document.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-add]");
-      if (!btn || btn.classList.contains("added")) return;
+      if (!btn) return;
+      flyToCart(btn); // every click flies, even during the "Added" state
+      if (btn.classList.contains("added")) return;
       const label = btn.textContent;
       btn.textContent = "Added ✓";
       btn.classList.add("added");

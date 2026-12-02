@@ -1,5 +1,5 @@
 // ====== Settings: غيّر الرقم والأسعار حسب أسعارك ======
-const WHATSAPP_NUMBER = '201140790696'; // رقمك بصيغة دولية بدون + أو أصفار
+const WHATSAPP_NUMBER = 'https://wa.me/201140790696'; // رقمك بصيغة دولية بدون + أو أصفار
 const CURRENCY = 'EGP';
 
 const GAMES = { freefire: 'Free Fire', pubg: 'PUBG Mobile' };
@@ -66,6 +66,8 @@ function renderCart() {
   const count = items.reduce((s, i) => s + i.qty, 0);
   const total = items.reduce((s, i) => s + i.qty * i.price, 0);
   $('cartCount').textContent = count;
+  $('floatCount').textContent = count;
+  $('floatCount').classList.toggle('show', count > 0);
   $('cartTotal').textContent = total;
   $('cartList').innerHTML = items.length
     ? items
@@ -112,7 +114,8 @@ document.addEventListener('click', (e) => {
   if (t.dataset.add) {
     cart[t.dataset.add] = (cart[t.dataset.add] || 0) + 1;
     renderCart();
-    openCart(true);
+    // with animations on, the item flies to the floating cart instead; otherwise open the drawer as before
+    if (!document.documentElement.classList.contains('anim')) openCart(true);
   }
   if (t.dataset.inc) {
     cart[t.dataset.inc]++;
@@ -140,6 +143,7 @@ document.addEventListener('click', (e) => {
 });
 
 $('cartBtn').addEventListener('click', () => openCart(true));
+$('floatCart').addEventListener('click', () => openCart(true));
 $('closeCart').addEventListener('click', () => openCart(false));
 $('overlay').addEventListener('click', () => openCart(false));
 $('checkoutBtn').addEventListener('click', checkout);

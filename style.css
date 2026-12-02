@@ -755,3 +755,97 @@ body::before {
   animation: bgDrift 18s ease-in-out infinite alternate;
   will-change: transform;
 }
+
+/* ===== Floating cart + fly-to-cart ===== */
+.float-cart {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 15;
+  width: 62px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: var(--pink);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  box-shadow: 0 8px 22px rgba(232, 84, 94, 0.55);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.float-cart:hover {
+  background: #cf3f49;
+}
+.float-cart svg {
+  width: 28px;
+  height: 28px;
+}
+.float-cart::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.float-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--pink);
+  background: #fff;
+  border-radius: 12px;
+  transform: scale(0);
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.float-count.show {
+  transform: scale(1);
+}
+
+.fly-item {
+  position: fixed;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 6px 16px rgba(0, 0, 30, 0.45);
+  pointer-events: none;
+}
+.fly-item.freefire {
+  background: linear-gradient(135deg, #ff7a00, #d10000);
+}
+.fly-item.pubg {
+  background: linear-gradient(135deg, #f2b705, #4a5a2a);
+}
+
+@keyframes cartHit {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.25) rotate(-8deg); }
+  70% { transform: scale(0.95) rotate(4deg); }
+  100% { transform: none; }
+}
+@keyframes cartRing {
+  from { opacity: 0.9; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.7); }
+}
+.float-cart.hit {
+  animation: cartHit 0.5s ease-out;
+}
+.float-cart.hit::after {
+  animation: cartRing 0.6s ease-out;
+}

@@ -36,7 +36,6 @@
           <button type="button" class="pill pill-outline" id="cartBtn">
             Cart (<span id="cartCount">0</span>)
           </button>
-          <button type="button" class="pill">Sign in</button>
         </nav>
       </header>
 
@@ -112,6 +111,17 @@
       <button type="button" class="checkout" id="checkoutBtn">Send order on WhatsApp</button>
     </aside>
     <div class="overlay" id="overlay" hidden></div>
+
+    <!-- Floating cart: always on top, items fly into it -->
+    <button type="button" class="float-cart" id="floatCart" aria-label="Open cart">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.5L22 7H6"/>
+        <circle cx="10" cy="21" r="1.6" fill="currentColor"/>
+        <circle cx="18" cy="21" r="1.6" fill="currentColor"/>
+      </svg>
+      <span class="float-count" id="floatCount">0</span>
+    </button>
 
     <footer class="footer" id="footer">
       <p>© 2026 el9ysar store. All Rights Reserved.</p>
